@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Day — Colombia v Ghana — Kansas City</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root{
+  --verde: #0a2e22;
+  --verde-2: #0f4536;
+  --verde-bright: #16694f;
+  --rojo: #ce1126;
+  --oro: #f2a900;
+  --crema: #f6efe0;
+  --line: rgba(246,239,224,0.18);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background: var(--verde);
+  color: var(--crema);
+  font-family: 'Work Sans', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.flag-rule{
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--verde-bright) 0 33.3%, var(--crema) 33.3% 66.6%, var(--rojo) 66.6% 100%);
+}
+
+.wrap{
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px 90px;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding: 56px 0 40px;
+  position: relative;
+}
+
+.eyebrow{
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oro);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.eyebrow::before{
+  content:"";
+  width: 22px;
+  height: 1px;
+  background: var(--oro);
+}
+
+.hero h1{
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(42px, 9vw, 76px);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--crema);
+}
+.hero h1 span{
+  color: var(--oro);
+  display:block;
+}
+
+.hero-sub{
+  margin-top: 20px;
+  font-size: 16px;
+  max-width: 46ch;
+  color: rgba(246,239,224,0.75);
+}
+
+.sun{
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 96px;
+  height: 96px;
+  opacity: 0.9;
+}
+
+/* ---------- BOARDING PASS ---------- */
+.pass{
+  margin-top: 44px;
+  background: var(--verde-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.pass::before{
+  content:"";
+  position:absolute;
+  top:0; bottom:0;
+  right: 168px;
+  width: 0;
+  border-left: 2px dashed rgba(246,239,224,0.28);
+}
+
+.pass-main{
+  padding: 30px 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.pass-stub{
+  width: 168px;
+  padding: 30px 20px;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items:center;
+  text-align:center;
+  gap: 10px;
+}
+.stub-label{
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246,239,224,0.55);
+}
+.stub-value{
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  color: var(--oro);
+  line-height: 1;
+}
+
+.field-label{
+  font-family:'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246,239,224,0.5);
+  margin-bottom: 6px;
+}
+.field-value{
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--crema);
+}
+.field-value small{
+  display:block;
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(246,239,224,0.65);
+  margin-top: 2px;
+}
+
+/* ---------- SECTION HEADS ---------- */
+.section{
+  margin-top: 64px;
+}
+.section-head{
+  display:flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.section-num{
+  font-family:'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--rojo);
+}
+.section-head h2{
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline{
+  position: relative;
+  padding-left: 28px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--verde-bright), var(--rojo) 50%, var(--oro));
+  opacity: 0.5;
+}
+
+.stop{
+  position: relative;
+  padding-bottom: 34px;
+}
+.stop:last-child{ padding-bottom: 0; }
+.stop::before{
+  content:"";
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--verde);
+  border: 2px solid var(--oro);
+}
+.stop.key::before{
+  background: var(--oro);
+  border-color: var(--oro);
+  box-shadow: 0 0 0 4px rgba(242,169,0,0.18);
+}
+
+.stop-time{
+  font-family:'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--oro);
+  margin-bottom: 4px;
+}
+.stop-title{
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--crema);
+  margin-bottom: 6px;
+}
+.stop-body{
+  font-size: 14.5px;
+  color: rgba(246,239,224,0.72);
+  max-width: 54ch;
+}
+.stop-body strong{ color: var(--crema); font-weight: 600; }
+
+.tag{
+  display:inline-block;
+  font-family:'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(246,239,224,0.3);
+  color: rgba(246,239,224,0.8);
+  margin-top: 10px;
+  margin-right: 6px;
+}
+.tag.warn{ border-color: var(--rojo); color: #ff9aa5; }
+.tag.go{ border-color: var(--oro); color: var(--oro); }
+
+/* ---------- CARD GRID (know before you go) ---------- */
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.card{
+  background: var(--verde-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+.card h3{
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--oro);
+  margin-bottom: 8px;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+.card p{
+  font-size: 13.5px;
+  color: rgba(246,239,224,0.72);
+}
+
+/* ---------- CHECKLIST ---------- */
+.checklist{
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.check-row{
+  display:flex;
+  align-items:flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.check-row:last-child{ border-bottom:none; }
+.check-box{
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--oro);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-text strong{ display:block; font-size: 14.5px; color: var(--crema); margin-bottom: 2px;}
+.check-text span{ font-size: 13px; color: rgba(246,239,224,0.65); }
+
+/* ---------- FOOTER ---------- */
+footer{
+  margin-top: 70px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  font-family:'DM Mono', monospace;
+  font-size: 11.5px;
+  color: rgba(246,239,224,0.45);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 620px){
+  .pass{ grid-template-columns: 1fr; }
+  .pass::before{ display:none; }
+  .pass-main{ grid-template-columns: 1fr 1fr; padding: 24px 20px 4px; }
+  .pass-stub{ width:auto; flex-direction: row; justify-content: space-between; padding: 18px 20px; border-top: 2px dashed rgba(246,239,224,0.28);}
+  .grid{ grid-template-columns: 1fr; }
+  .sun{ width: 60px; height: 60px; top: 8px;}
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .stop{ animation: rise 0.5s ease both; }
+}
+@keyframes rise{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="flag-rule"></div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <svg class="sun" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="14" fill="#f2a900"/>
+      <g stroke="#f2a900" stroke-width="4" stroke-linecap="round">
+        <line x1="50" y1="4" x2="50" y2="20"/>
+        <line x1="50" y1="80" x2="50" y2="96"/>
+        <line x1="4" y1="50" x2="20" y2="50"/>
+        <line x1="80" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="28" y2="28"/>
+        <line x1="72" y1="72" x2="83" y2="83"/>
+        <line x1="83" y1="17" x2="72" y2="28"/>
+        <line x1="28" y1="72" x2="17" y2="83"/>
+      </g>
+    </svg>
+    <div class="eyebrow">Round of 32 · Kansas City Stadium</div>
+    <h1>Match Day<span>Colombia v Ghana</span></h1>
+    <p class="hero-sub">Hotel → Fan Fest → Stadium Direct → GEHA Field. Every stop, every time, everything to book before you leave the room.</p>
+
+    <div class="pass">
+      <div class="pass-main">
+        <div>
+          <div class="field-label">Kickoff</div>
+          <div class="field-value">8:30 PM CT<small>Fri, July 3</small></div>
+        </div>
+        <div>
+          <div class="field-label">Gates Open</div>
+          <div class="field-value">5:30 PM<small>3 hrs before kickoff</small></div>
+        </div>
+        <div>
+          <div class="field-label">Staying At</div>
+          <div class="field-value">Courtyard Shawnee<small>17250 Midland Dr</small></div>
+        </div>
+        <div>
+          <div class="field-label">Fan Fest</div>
+          <div class="field-value">WWI Museum<small>2 Memorial Dr, Downtown</small></div>
+        </div>
+        <div>
+          <div class="field-label">Transit</div>
+          <div class="field-value">Stadium Direct<small>Fan Fest Bus Mall pickup</small></div>
+        </div>
+        <div>
+          <div class="field-label">Venue</div>
+          <div class="field-value">GEHA Field<small>1 Arrowhead Dr</small></div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="stub-label">Entrance</div>
+        <div class="stub-value">2/3</div>
+        <div class="stub-label">then your gate letter</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>The Itinerary</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="stop">
+        <div class="stop-time">11:30 AM</div>
+        <div class="stop-title">Leave the hotel</div>
+        <div class="stop-body">Rideshare from Courtyard Shawnee toward downtown. Budget <strong>30–40 min</strong> — holiday-weekend traffic is already building by midday.</div>
+      </div>
+
+      <div class="stop key">
+        <div class="stop-time">12:00 – 3:30 PM</div>
+        <div class="stop-title">FIFA Fan Festival™</div>
+        <div class="stop-body">National WWI Museum &amp; Memorial. Free GA pass required — register in advance. <strong>Gabby Barrett</strong> performs at 3:00 PM if you want to catch it before heading out.</div>
+        <span class="tag">Clear bag policy applies</span>
+        <span class="tag">Register GA pass ahead</span>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">~3:30 PM</div>
+        <div class="stop-title">Walk to the Bus Mall</div>
+        <div class="stop-body">2 blocks to <strong>2644 Warwick Trafficway</strong>. No parking here — it's boarding only. Pull up your Stadium Direct pass and get your screen brightness up before you're in line.</div>
+      </div>
+
+      <div class="stop key">
+        <div class="stop-time">4:00 – 4:30 PM</div>
+        <div class="stop-title">Board ConnectKC26 Stadium Direct</div>
+        <div class="stop-body">$15/rider round-trip, match ticket required. Ride straight to GEHA Field — no stadium parking to fight.</div>
+        <span class="tag go">Passes available for 7/3</span>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">4:30 – 5:30 PM</div>
+        <div class="stop-title">Queue at your gate</div>
+        <div class="stop-body">Arrive before gates open and get in line early — this is what actually determines how early you're inside, more than arrival time alone.</div>
+      </div>
+
+      <div class="stop key">
+        <div class="stop-time">5:30 PM</div>
+        <div class="stop-title">Gates open — go straight for merch</div>
+        <div class="stop-body">Head for the <strong>Stadium Fan Experience</strong> area first (inside Entrance 2), then field-level stores behind sections 101, 106, 107, 111, 113, 121, 126, 129 if the first store is picked over.</div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">5:30 – 8:30 PM</div>
+        <div class="stop-title">Explore, eat, find your seats</div>
+        <div class="stop-body">Three hours to shop, grab food, and settle in without rushing.</div>
+      </div>
+
+      <div class="stop key">
+        <div class="stop-time">8:30 PM</div>
+        <div class="stop-title">Kickoff</div>
+        <div class="stop-body">Colombia v Ghana, Round of 32. No re-entry once you're through the gates.</div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">Post-match</div>
+        <div class="stop-title">Return to the Bus Mall</div>
+        <div class="stop-body">Be in line at the return service area <strong>within 90 minutes</strong> of the final whistle. Bus takes you back to the Fan Fest Bus Mall, then rideshare back to Shawnee.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Know Before You Go</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Clear Bag Policy</h3>
+        <p>Clear bag max 12"×6"×12", or a small clutch max 4.5"×6.5". No backpacks, no exceptions — at both Fan Fest and the stadium.</p>
+      </div>
+      <div class="card">
+        <h3>Water</h3>
+        <p>One factory-sealed 20oz soft plastic bottle allowed inside the stadium. No hard-sided reusable bottles.</p>
+      </div>
+      <div class="card">
+        <h3>No Re-Entry</h3>
+        <p>Once you're in the stadium, you're in. Don't step out for anything after gates.</p>
+      </div>
+      <div class="card">
+        <h3>Rideshare Geofence</h3>
+        <p>Pickups near Fan Fest are restricted starting 4:30 PM (when Stadium Direct begins) until 2 hrs after Fan Fest closes. Rides get rerouted to 4 designated points during that window.</p>
+      </div>
+      <div class="card">
+        <h3>Mobile Wallet</h3>
+        <p>Add your Stadium Direct pass and match ticket to your phone's wallet before you leave — cell service gets spotty in the crowd.</p>
+      </div>
+      <div class="card">
+        <h3>Entrance 2/3</h3>
+        <p>All GA ticketholders pass through <strong>Entrance 2</strong> (Lot C, northeast) or <strong>Entrance 3</strong> (Lot G, northwest) — either works. From there, follow signage to your specific lettered gate.</p>
+      </div>
+      <div class="card">
+        <h3>Stadium Rideshare</h3>
+        <p>All stadium drop-off/pickup is consolidated at <strong>Lot O</strong>. Tell your driver specifically if you use rideshare instead of the bus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Book Before You Leave</h2>
+    </div>
+    <div class="checklist">
+      <div class="check-row">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Fan Fest General Admission pass</strong>
+          <span>Free, but capacity-limited — register at kc2026.com</span>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>ConnectKC26 Stadium Direct pass</strong>
+          <span>$15/rider round-trip · pickup: FIFA Fan Festival™ Bus Mall · select a 4:00–4:30 PM window</span>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Match ticket in mobile wallet</strong>
+          <span>Required alongside your transit pass to board Stadium Direct</span>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Clear bag or approved clutch</strong>
+          <span>Pack it the night before — nothing else gets past security</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Kansas City · July 3, 2026</span>
+    <span>¡Vamos!</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
